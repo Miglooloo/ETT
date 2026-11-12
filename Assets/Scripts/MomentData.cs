@@ -50,14 +50,26 @@ public class MomentData
     public float earth_gmst_deg;
     public int earth_radius_km = 6371;
 
-    public string deploy_wing_py_state; //STOWED, DEPLOYING, DEPLOYED
+    public static class wingState
+    {
+        public const string STOWED = "STOWED";
+        public const string DEPLOYING = "DEPLOYING";
+        public const string DEPLOYED = "DEPLOYED";
+    }
+    public string deploy_wing_py_state = wingState.STOWED; //STOWED, DEPLOYING, DEPLOYED
     public float deploy_wing_py_fraction;
-    public string deploy_wing_my_state; //STOWED, DEPLOYING, DEPLOYED
+    public string deploy_wing_my_state = wingState.STOWED; //STOWED, DEPLOYING, DEPLOYED
     public float deploy_wing_my_fraction;
     public float deploy_sada_angle_deg;
-    public bool deploy_antenna_state; //STOWED==False, DEPLOYED==True
+
+    public static class antennaState
+    {
+        public const bool STOWED = false;
+        public const bool DEPLOYED = true;
+    }
+    public bool deploy_antenna_state = antennaState.STOWED; //STOWED==False, DEPLOYED==True
     public bool deploy_antenna_deployed;
-    public bool deploy_antenna_sensor; //STOWED==False, DEPLOYED==True
+    public bool deploy_antenna_sensor = antennaState.STOWED; //STOWED==False, DEPLOYED==True
 
     public string mission_sc_mode; //SAFE, NOMINAL, SCIENCE
     public string mission_phase; //SEPARATION, BOOTLOADER_OPS, LEOP, COMMISSIONING, NOMINAL
