@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System;
 using System.IO;
@@ -6,12 +7,16 @@ using System.Threading;
 
 public class SatelliteReceiver : MonoBehaviour
 {
+    [Header("Python Server Connection")]
     public string host = "127.0.0.1";
     public int port = 8100;
 
+    [Header("Satellite Data")]
+    public SatelliteData currentData;
+
     private TcpClient client;
     private Thread receiveThread;
-    public SatelliteData currentData;
+
     private volatile bool running = false;
 
     private string latestJson;
@@ -33,17 +38,20 @@ public class SatelliteReceiver : MonoBehaviour
             client = new TcpClient();
             client.Connect(host, port);
 
-            Debug.Log("CONNECTED TO PYTHON SERVER!");
+            Debug.Log("CONNECTED TO EOSAT-1 PYTHON SERVER!");
 
             using (NetworkStream stream = client.GetStream())
             using (StreamReader reader = new StreamReader(stream))
             {
-                while (running)
+                while (running && client.Connected)
                 {
                     string json = reader.ReadLine();
 
                     if (json == null)
                         break;
+
+                    if (string.IsNullOrWhiteSpace(json))
+                        continue;
 
                     lock (dataLock)
                     {
@@ -55,7 +63,12 @@ public class SatelliteReceiver : MonoBehaviour
         catch (Exception e)
         {
             if (running)
-                Debug.LogError("Connection error: " + e.Message);
+                Debug.LogError("TCP Connection Error: " + e.Message);
+        }
+        finally
+        {
+            if (running)
+                Debug.LogWarning("Disconnected from Python server.");
         }
     }
 
@@ -69,21 +82,71 @@ public class SatelliteReceiver : MonoBehaviour
             latestJson = null;
         }
 
-        if (!string.IsNullOrEmpty(json))
+        if (string.IsNullOrEmpty(json))
+            return;
+
+        try
         {
-            SatelliteData data =
-                JsonUtility.FromJson<SatelliteData>(json);
+            // Identify incoming message type
+            MessageHeader header =
+                JsonUtility.FromJson<MessageHeader>(json);
 
-            currentData = data;
+            if (header == null)
+                return;
 
-            Debug.Log("Satellite altitude: " +
-                      currentData.orbit.alt_km + " km");
+            // Initial handshake message
+            if (header.type == "hello")
+            {
+                Debug.Log("EOSAT-1 smo-vr/1 handshake received.");
+                Debug.Log("Schema: " + header.schema);
+                return;
+            }
 
-            Debug.Log("Latitude: " +
-                      currentData.orbit.lat_deg);
+            // Satellite state message
+            if (header.type == "state")
+            {
+                SatelliteData data =
+                    JsonUtility.FromJson<SatelliteData>(json);
 
-            Debug.Log("Longitude: " +
-                      currentData.orbit.lon_deg);
+                if (data == null || data.orbit == null)
+                    return;
+
+                currentData = data;
+
+                Debug.Log(
+                    "EOSAT-1 | Altitude: " +
+                    data.orbit.alt_km + " km"
+                );
+
+                Debug.Log(
+                    "Latitude: " +
+                    data.orbit.lat_deg
+                );
+
+                Debug.Log(
+                    "Longitude: " +
+                    data.orbit.lon_deg
+                );
+
+                Debug.Log(
+                    "Mission Phase: " +
+                    data.mission.phase
+                );
+
+                Debug.Log(
+                    "AOCS Mode: " +
+                    data.attitude.aocs_mode
+                );
+
+                Debug.Log(
+                    "Eclipse: " +
+                    data.sun.in_eclipse
+                );
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("JSON Parsing Error: " + e.Message);
         }
     }
 
@@ -91,13 +154,26 @@ public class SatelliteReceiver : MonoBehaviour
     {
         running = false;
 
+        // Closing the socket releases the blocking ReadLine()
         if (client != null)
+        {
             client.Close();
+            client = null;
+        }
 
         if (receiveThread != null &&
             receiveThread.IsAlive)
         {
-            receiveThread.Join(500);
+            receiveThread.Join(1000);
         }
+
+        Debug.Log("Satellite receiver stopped.");
     }
+}
+
+[Serializable]
+public class MessageHeader
+{
+    public string type;
+    public string schema;
 }
