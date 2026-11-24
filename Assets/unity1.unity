@@ -401,12 +401,49 @@ MonoBehaviour:
   port: 8100
   currentData:
     type: 
+    schema: 
     seq: 0
     sim_time: 
+    met_s: 0
+    tick: 0
+    speed: 0
     orbit:
+      pos_eci_km: []
+      vel_eci_km_s: []
       alt_km: 0
       lat_deg: 0
       lon_deg: 0
+    attitude:
+      q_body_to_eci: []
+      rate_body_deg_s: []
+      aocs_mode: 
+      pointing: 
+    sun:
+      dir_eci: []
+      dir_body: []
+      in_eclipse: 0
+      sun_fraction: 0
+    earth:
+      dir_body: []
+      gmst_deg: 0
+      radius_km: 0
+    deploy:
+      wing_py:
+        state: 
+        fraction: 0
+      wing_my:
+        state: 
+        fraction: 0
+      sada_angle_deg: 0
+      antenna:
+        state: 
+        deployed: 0
+        sensor: 
+    mission:
+      sc_mode: 
+      phase: 
+      in_contact: 0
+      ground_station: 
 --- !u!4 &558555966
 Transform:
   m_ObjectHideFlags: 0
@@ -549,7 +586,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SatelliteController
   receiver: {fileID: 558555965}
   earth: {fileID: 262732267}
-  earthRadius: 5
+  altitudeScale: 1
+  positionSmoothness: 5
+  updateAttitude: 1
 --- !u!1001 &1136096411
 PrefabInstance:
   m_ObjectHideFlags: 0
