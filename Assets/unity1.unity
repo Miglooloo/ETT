@@ -550,6 +550,87 @@ MonoBehaviour:
   receiver: {fileID: 558555965}
   earth: {fileID: 262732267}
   earthRadius: 5
+--- !u!1001 &1136096411
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -9158364972851089798, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7ebd365e276a47641874c8ddd18b7c46, type: 2}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.3388
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.08986
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.49762
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2346826867850826286, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7ebd365e276a47641874c8ddd18b7c46, type: 2}
+    - target: {fileID: -287491198335173875, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8432cbe2dc27aaa4cb99d57e1eb1bb48, type: 2}
+    - target: {fileID: 875662728805675997, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d78565f59327a3e48909eeb61479ad4e, type: 2}
+    - target: {fileID: 919132149155446097, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: m_Name
+      value: EOSAT-1 Satellite
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603905219241743982, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d78565f59327a3e48909eeb61479ad4e, type: 2}
+    - target: {fileID: 8660708754973707349, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1600b4a1441a9114f824159f7dab67b6, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 25634881c0350694cb849e148f58a0e1, type: 3}
 --- !u!1 &1686574195
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,3 +767,4 @@ SceneRoots:
   - {fileID: 262732267}
   - {fileID: 708381630}
   - {fileID: 558555966}
+  - {fileID: 1136096411}
