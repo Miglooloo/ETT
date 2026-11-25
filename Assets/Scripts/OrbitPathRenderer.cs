@@ -4,50 +4,53 @@ using UnityEngine;
 public class OrbitPathRenderer : MonoBehaviour
 {
     public Transform earth;
-
-    [Header("Orbit Settings")]
-    public float orbitRadius = 6f;
-    public float inclination = 97.6f;
-    public int segments = 200;
+    public CSVReader csvReader;
 
     private LineRenderer line;
+    private bool orbitDrawn = false;
 
     void Start()
     {
         line = GetComponent<LineRenderer>();
+    }
+
+    void Update()
+    {
+        if (orbitDrawn || earth == null || csvReader == null)
+            return;
+
+        if (csvReader.momentDatas.Count < 2)
+            return;
+
         DrawOrbit();
+        orbitDrawn = true;
     }
 
     void DrawOrbit()
     {
-        if (earth == null) return;
-
-        int count = Mathf.Max(segments, 3);
+        int count = csvReader.momentDatas.Count;
 
         line.positionCount = count;
-        line.loop = true;
+        line.loop = false;
         line.useWorldSpace = true;
+
         line.startWidth = 0.03f;
         line.endWidth = 0.03f;
 
-        Quaternion tilt =
-            Quaternion.Euler(0f, 0f, inclination);
+        float earthRadiusUnity = earth.lossyScale.x / 2f;
+        float scale = earthRadiusUnity / 6371f;
 
         for (int i = 0; i < count; i++)
         {
-            float angle =
-                i * Mathf.PI * 2f / count;
+            MomentData data = csvReader.momentDatas[i];
 
             Vector3 position = new Vector3(
-                Mathf.Cos(angle) * orbitRadius,
-                0f,
-                Mathf.Sin(angle) * orbitRadius
-            );
+                data.orbit_pos_eci_km_x,
+                data.orbit_pos_eci_km_z,
+                data.orbit_pos_eci_km_y
+            ) * scale;
 
-            line.SetPosition(
-                i,
-                earth.position + tilt * position
-            );
+            line.SetPosition(i, earth.position + position);
         }
     }
 }
