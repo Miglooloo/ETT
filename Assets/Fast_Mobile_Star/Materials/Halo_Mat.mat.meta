@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 10fc4df2da32a41aaa32d77bc913491c
+guid: d6576dbd6d0991a418617e79fd43f5b3
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 0
@@ -11,5 +11,5 @@ AssetOrigin:
   productId: 176779
   packageName: Fast Mobile Sun
   packageVersion: 1.0
-  assetPath: Assets/Settings/SampleSceneProfile.asset
+  assetPath: Assets/Fast_Mobile_Star/Materials/Halo_Mat.mat
   uploadId: 388091
