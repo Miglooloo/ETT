@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System;
 
@@ -19,6 +20,21 @@ public class SatelliteData
     public EarthData earth;
     public DeployData deploy;
     public MissionData mission;
+
+    public bool IsValid
+    {
+        get
+        {
+            return type == "state"
+                && schema == "smo-vr/1"
+                && orbit != null
+                && attitude != null
+                && sun != null
+                && earth != null
+                && deploy != null
+                && mission != null;
+        }
+    }
 }
 
 [Serializable]
@@ -35,7 +51,7 @@ public class OrbitData
 [Serializable]
 public class AttitudeData
 {
-    // Quaternion: [x, y, z, w]
+    // Python quaternion format: [x, y, z, w]
     public float[] q_body_to_eci;
     public float[] rate_body_deg_s;
 
