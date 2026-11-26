@@ -85,12 +85,8 @@ public class SatelliteController : MonoBehaviour
 
     private bool animationInitialized;
 
-    private Quaternion eciToUnity;
-
     void Start()
     {
-        // ECI -> Unity coordinate conversion.
-        eciToUnity = Quaternion.Euler(-90f, 0f, 0f);
 
         InitializeAnimations();
 
@@ -202,29 +198,15 @@ public class SatelliteController : MonoBehaviour
     // SATELLITE POSITION
     // ==========================================
 
+
     void UpdateSatellitePosition(SatelliteData data)
     {
-        float lat = data.orbit.lat_deg * Mathf.Deg2Rad;
-        float lon = data.orbit.lon_deg * Mathf.Deg2Rad;
-
-        // Convert altitude from kilometres to Unity units.
-        float altitude =
-            (data.orbit.alt_km / 6371f)
-            * earthRadius
-            * altitudeScale;
-
-        float radius = earthRadius + altitude;
-
-        // ECEF position.
-        float x = radius * Mathf.Cos(lat) * Mathf.Cos(lon);
-        float y = radius * Mathf.Sin(lat);
-        float z = -radius * Mathf.Cos(lat) * Mathf.Sin(lon);
-
-        Vector3 localPosition = new Vector3(x, y, z);
-
-        // Convert into Unity world coordinates.
-        targetPosition = earth.position +
-                         earth.rotation * localPosition;
+        targetPosition = SatelliteCoordinateUtility.GetWorldPosition(
+            data,
+            earth,
+            earthRadius,
+            altitudeScale
+        );
 
         if (!positionInitialized)
         {
@@ -245,53 +227,18 @@ public class SatelliteController : MonoBehaviour
         }
     }
 
+
     // ==========================================
     // SATELLITE ROTATION
     // ==========================================
 
+
     void UpdateSatelliteRotation(SatelliteData data)
     {
-        float[] q = data.attitude.q_body_to_eci;
-
-        if (q == null || q.Length != 4)
-            return;
-
-        // Python quaternion format: [x, y, z, w].
-        Quaternion bodyToECI = new Quaternion(
-            q[0],
-            q[1],
-            q[2],
-            q[3]
+        targetRotation = SatelliteCoordinateUtility.GetWorldRotation(
+            data,
+            earth
         );
-
-        // Validate quaternion.
-        float magnitude =
-            bodyToECI.x * bodyToECI.x +
-            bodyToECI.y * bodyToECI.y +
-            bodyToECI.z * bodyToECI.z +
-            bodyToECI.w * bodyToECI.w;
-
-        if (float.IsNaN(magnitude) ||
-            float.IsInfinity(magnitude) ||
-            magnitude < 0.000001f)
-            return;
-
-        bodyToECI = NormalizeQuaternion(bodyToECI);
-
-        // ECI -> ECEF.
-        Quaternion eciToECEF = Quaternion.AngleAxis(
-            -data.earth.gmst_deg,
-            Vector3.forward
-        );
-
-        // ECI -> Unity.
-        Quaternion bodyToUnity =
-            eciToUnity *
-            eciToECEF *
-            bodyToECI;
-
-        // Earth reference orientation.
-        targetRotation = earth.rotation * bodyToUnity;
 
         if (!rotationInitialized)
         {
@@ -311,6 +258,7 @@ public class SatelliteController : MonoBehaviour
             );
         }
     }
+
 
     Quaternion NormalizeQuaternion(Quaternion q)
     {
