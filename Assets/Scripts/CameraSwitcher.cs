@@ -52,4 +52,12 @@ public class CameraSwitcher : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, target.rotation, Time.deltaTime * smoothSpeed);
         }
     }
+    
+    public void SwitchToView(int index)
+    {
+        if (index >= 0 && index < cameraViews.Length)
+        {
+            currentIndex = index;
+        }
+    }
 }

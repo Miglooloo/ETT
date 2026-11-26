@@ -642,7 +642,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EarthFacingView
   satellite: {fileID: 543450652597687152}
   earth: {fileID: 945033695}
-  distanceAboveSatellite: 3
+  distanceAboveSatellite: 2
 --- !u!1 &717149000
 GameObject:
   m_ObjectHideFlags: 0
@@ -1172,6 +1172,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1195567745}
   m_CullTransparentMesh: 1
+--- !u!1 &1570801229
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1570801230}
+  - component: {fileID: 1570801231}
+  m_Layer: 0
+  m_Name: View_(Satellite_Front)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1570801230
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1570801229}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 543450652597687152}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1570801231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1570801229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15be80d710560a44a924e4decd956a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpinRateSafetyCheck
+  satellite: {fileID: 543450652597687152}
+  cameraSwitcher: {fileID: 355796446}
+  earthViewIndex: 0
+  maxSpinRateDegPerSec: 15
+  currentSpinRate: 0
 --- !u!1 &1576008052
 GameObject:
   m_ObjectHideFlags: 0
@@ -1612,6 +1661,7 @@ Transform:
   - {fileID: 1235285472414384304}
   - {fileID: 3526384619480557521}
   - {fileID: 1277344565315552882}
+  - {fileID: 1570801230}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &650822213596656740
