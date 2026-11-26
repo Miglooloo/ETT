@@ -383,6 +383,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraSwitcher
   cameraViews:
   - {fileID: 769475238}
+  - {fileID: 566347599}
   smoothSpeed: 8
   instantSnap: 0
 --- !u!1 &415921008
@@ -604,6 +605,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 566347599}
+  - component: {fileID: 566347600}
   m_Layer: 0
   m_Name: View_(Sun_Facing)
   m_TagString: Untagged
@@ -619,13 +621,28 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 566347598}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 543450652597687152}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &566347600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 566347598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfc6f6fac227bd541b6af048390939cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EarthFacingView
+  satellite: {fileID: 543450652597687152}
+  earth: {fileID: 945033695}
+  distanceAboveSatellite: 3
 --- !u!1 &717149000
 GameObject:
   m_ObjectHideFlags: 0
@@ -796,6 +813,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 769475238}
+  - component: {fileID: 769475239}
   m_Layer: 0
   m_Name: View_(Earth_Facing)
   m_TagString: Untagged
@@ -811,13 +829,28 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 769475237}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.67559016, y: 0, z: 0, w: 0.7372774}
-  m_LocalPosition: {x: 0, y: 2.5, z: -0.4}
+  m_LocalRotation: {x: 0.67559016, y: -0, z: -0, w: 0.7372774}
+  m_LocalPosition: {x: 0, y: 8.5, z: -0.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 543450652597687152}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 85, y: 0, z: 0}
+--- !u!114 &769475239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769475237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfc6f6fac227bd541b6af048390939cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EarthFacingView
+  satellite: {fileID: 543450652597687152}
+  earth: {fileID: 262732267}
+  distanceAboveSatellite: 2.5
 --- !u!1 &792506222
 GameObject:
   m_ObjectHideFlags: 0
@@ -1579,8 +1612,6 @@ Transform:
   - {fileID: 1235285472414384304}
   - {fileID: 3526384619480557521}
   - {fileID: 1277344565315552882}
-  - {fileID: 769475238}
-  - {fileID: 566347599}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &650822213596656740
@@ -2095,6 +2126,8 @@ MeshFilter:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 566347599}
+  - {fileID: 769475238}
   - {fileID: 355796445}
   - {fileID: 262732267}
   - {fileID: 558555966}
