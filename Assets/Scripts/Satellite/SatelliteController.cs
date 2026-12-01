@@ -40,8 +40,8 @@ public class SatelliteController : MonoBehaviour
     public Transform[] antennaElements;
 
     [Header("Antenna Deployment")]
-    public Vector3 antennaHingeAxis = Vector3.right;
-    public float antennaDeployAngle = 90f;
+    public Vector3 antennaExtendAxis = Vector3.forward;
+    public float antennaExtensionDistance = 1f;
 
     [Header("Eclipse")]
     public Light sunLight;
@@ -81,7 +81,7 @@ public class SatelliteController : MonoBehaviour
 
     private Quaternion sadaStart;
 
-    private Quaternion[] antennaStartRotations;
+    private Vector3[] antennaStartPositions;
 
     private bool animationInitialized;
 
@@ -106,15 +106,15 @@ public class SatelliteController : MonoBehaviour
 
         if (antennaElements != null)
         {
-            antennaStartRotations =
-                new Quaternion[antennaElements.Length];
+            antennaStartPositions =
+                new Vector3[antennaElements.Length];
 
             for (int i = 0; i < antennaElements.Length; i++)
             {
                 if (antennaElements[i] != null)
                 {
-                    antennaStartRotations[i] =
-                        antennaElements[i].localRotation;
+                    antennaStartPositions[i] =
+                        antennaElements[i].localPosition;
                 }
             }
         }
@@ -369,7 +369,7 @@ public class SatelliteController : MonoBehaviour
     void AnimateAntennas(float fraction)
     {
         if (antennaElements == null ||
-            antennaStartRotations == null)
+            antennaStartPositions == null)
             return;
 
         float blend = 1f - Mathf.Exp(
@@ -383,19 +383,18 @@ public class SatelliteController : MonoBehaviour
             if (antenna == null)
                 continue;
 
-            Quaternion startRotation =
-                antennaStartRotations[i];
+            Vector3 startPosition =
+                antennaStartPositions[i];
 
-            Quaternion deployedRotation =
-                startRotation *
-                Quaternion.AngleAxis(
-                    antennaDeployAngle * fraction,
-                    antennaHingeAxis.normalized
-                );
+            Vector3 deployedPosition =
+                startPosition +
+                antennaExtendAxis.normalized *
+                antennaExtensionDistance *
+                fraction;
 
-            antenna.localRotation = Quaternion.Slerp(
-                antenna.localRotation,
-                deployedRotation,
+            antenna.localPosition = Vector3.Lerp(
+                antenna.localPosition,
+                deployedPosition,
                 blend
             );
         }
