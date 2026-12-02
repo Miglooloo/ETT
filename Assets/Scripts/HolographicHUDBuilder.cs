@@ -4,8 +4,13 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using TMPro;
 
+
 public class HolographicHUDBuilder : MonoBehaviour
 {
+    public static HolographicHUDBuilder Instance;
+    private GameObject warningPopup;
+    private TMP_Text warningText;
+    private float warningTimer = 0f;
     public SatelliteReceiver receiver;
     public TMP_FontAsset customFont;
 
@@ -32,6 +37,7 @@ public class HolographicHUDBuilder : MonoBehaviour
 
     void Start()
     {
+        Instance = this;
         if (receiver == null) receiver = FindFirstObjectByType<SatelliteReceiver>();
 
         var oldBg = transform.Find("DashboardBackground");
@@ -154,10 +160,34 @@ public class HolographicHUDBuilder : MonoBehaviour
         missionVal = CreateText(misCard, "MisVal", "MODE: SAFE\nPHASE: LEOP", new Vector2(16, -42), new Vector2(322, 46), 15, Color.white, TextAlignmentOptions.Left, true);
         linkVal = CreateText(misCard, "LinkVal", "CONTACT: FALSE  |  STATION: --\nSEQ #0", new Vector2(16, -100), new Vector2(322, 54), 13, colMuted, TextAlignmentOptions.Left, true);
         CreateText(misCard, "Hint", "[H] TOGGLE HUD   •   [1-3] CAMERAS", new Vector2(16, -172), new Vector2(322, 18), 10, new Color(0.5f, 0.7f, 0.85f, 0.6f), TextAlignmentOptions.Center, true);
+    
+        Sprite warnSprite = CreateRoundedCardSprite(256, 64, 16,
+        new Color(0.28f, 0.03f, 0.05f, 0.88f),
+        new Color(0.45f, 0.06f, 0.09f, 0.82f),
+        new Color(1.0f, 0.25f, 0.30f, 0.90f), 2);
+
+        RectTransform warnRt = CreateCard(transform, "SpinWarningPopup", new Vector2(0, -45), new Vector2(560, 56), warnSprite);
+        warningPopup = warnRt.gameObject;
+        warningText = CreateText(warnRt, "WarnTxt", "", new Vector2(0, -14), new Vector2(530, 32), 16, new Color(1f, 0.85f, 0.85f), TextAlignmentOptions.Center, true);
+        warningPopup.SetActive(false);
+    }
+
+    public static void ShowWarning(string message, float duration = 3f)
+    {
+        if (Instance == null || Instance.warningPopup == null) return;
+        Instance.warningText.text = $"<color=#FF4D5E><b>⚠</b></color>  {message}";
+        Instance.warningPopup.SetActive(true);
+        Instance.warningTimer = duration;
     }
 
     void Update()
     {
+        if (warningTimer > 0f)
+        {
+            warningTimer -= Time.deltaTime;
+            if (warningTimer <= 0f && warningPopup != null)
+                warningPopup.SetActive(false);
+        }
         if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame && hudRoot != null)
             hudRoot.SetActive(!hudRoot.activeSelf);
 
