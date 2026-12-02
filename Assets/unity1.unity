@@ -465,6 +465,9 @@ MonoBehaviour:
   - {fileID: 1407832125}
   - {fileID: 1448981797}
   - {fileID: 45590594}
+  satelliteTransform: {fileID: 0}
+  maxSafeSpinRateDegPerSec: 15
+  isSatelliteFixed: 
   smoothSpeed: 8
   instantSnap: 0
 --- !u!1 &415921008
@@ -655,6 +658,7 @@ MonoBehaviour:
       phase: 
       in_contact: 0
       ground_station: 
+  pauseLiveUpdates: 0
   isConnected: 0
   handshakeReceived: 0
   lastSequence: 0
@@ -1769,6 +1773,8 @@ GameObject:
   - component: {fileID: 2029652567}
   - component: {fileID: 2029652571}
   - component: {fileID: 2029652572}
+  - component: {fileID: 2029652573}
+  - component: {fileID: 2029652574}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1887,6 +1893,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HolographicHUDBuilder
   receiver: {fileID: 558555965}
+  customFont: {fileID: 0}
+--- !u!114 &2029652573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029652566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aeb30ce45cd4a44fbb78d0136c9f6bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TelemetryReplaySlider
+  receiver: {fileID: 558555965}
+  customFont: {fileID: 0}
+--- !u!114 &2029652574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029652566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2a26bc3d7e1c374fb8e385c1792ee67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MissionLobbyUI
   customFont: {fileID: 0}
 --- !u!114 &2086719802
 MonoBehaviour:
