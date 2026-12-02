@@ -109,14 +109,16 @@ public class TelemetryReplaySlider : MonoBehaviour
     }
 
     void SetReplayMode(bool replaying)
-    {
-        isReplaying = replaying;
-        modeBtnText.text = isReplaying ? "<b>REPLAY</b>" : "<b>● LIVE</b>";
-        modeBtnText.color = isReplaying ? colAmber : colMint;
-        modeBtnImg.color = isReplaying
-            ? new Color(0.35f, 0.22f, 0.04f, 0.65f)
-            : new Color(0.04f, 0.28f, 0.22f, 0.65f);
-    }
+{
+    isReplaying = replaying;
+    if (receiver != null) receiver.pauseLiveUpdates = isReplaying;
+
+    modeBtnText.text = isReplaying ? "<b>REPLAY</b>" : "<b>● LIVE</b>";
+    modeBtnText.color = isReplaying ? colAmber : colMint;
+    modeBtnImg.color = isReplaying
+        ? new Color(0.35f, 0.22f, 0.04f, 0.65f)
+        : new Color(0.04f, 0.28f, 0.22f, 0.65f);
+}
 
     void BuildReplayBar()
     {

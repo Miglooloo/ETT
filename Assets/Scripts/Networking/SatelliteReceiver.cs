@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System;
 using System.IO;
@@ -17,6 +16,7 @@ public class SatelliteReceiver : MonoBehaviour
 
     [Header("Satellite Data")]
     public SatelliteData currentData;
+    public bool pauseLiveUpdates = false;
 
     [Header("Connection Status")]
     public bool isConnected;
@@ -256,7 +256,8 @@ public class SatelliteReceiver : MonoBehaviour
             if (data.seq <= lastSequence)
                 return;
 
-            currentData = data;
+            if (!pauseLiveUpdates)
+                currentData = data;
 
             lastSequence = data.seq;
             receivedFrames++;
